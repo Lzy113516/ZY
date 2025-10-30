@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郑钰庭的个人日志</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cbc;
+            --accent-color: #ff7e5f;
+            --light-color: #f5f7fa;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .profile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .datetime {
+            background-color: var(--secondary-color);
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .tabs {
+            display: flex;
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .tab:hover:not(.active) {
+            background-color: #eaeaea;
+        }
+        
+        .content {
+            display: none;
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .content.active {
+            display: block;
+        }
+        
+        .diary-entry {
+            background-color: var(--light-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .diary-date {
+            font-size: 0.9rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .diary-content {
+            margin-bottom: 15px;
+        }
+        
+        .diary-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .timetable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .timetable th, .timetable td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .timetable th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .timetable td {
+            background-color: white;
+            transition: all 0.3s;
+        }
+        
+        .timetable td:hover {
+            background-color: #f0f5ff;
+        }
+        
+        .course {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+        
+        .empty-cell {
+            background-color: #f9f9f9;
+            color: #999;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--dark-color);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .timetable {
+                font-size: 0.8rem;
+            }
+            
+            .timetable th, .timetable td {
+                padding: 8px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="profile">
+                <div class="avatar">郑</div>
+                <div>
+                    <h1>郑钰庭</h1>
+                    <div class="subtitle">武夷学院 - 文化产业管理专业</div>
+                </div>
+            </div>
+            <div class="datetime" id="datetime">正在加载时间...</div>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="diary">日记</div>
+            <div class="tab" data-tab="timetable">课程表</div>
+            <div class="tab" data-tab="about">关于我</div>
+        </div>
+        
+        <!-- 日记部分 -->
+        <div class="content active" id="diary">
+            <h2>我的日记</h2>
+            <div class="form-group">
+                <label for="diary-date">日期</label>
+                <input type="date" id="diary-date">
+            </div>
+            <div class="form-group">
+                <label for="diary-title">标题</label>
+                <input type="text" id="diary-title" placeholder="输入日记标题">
+            </div>
+            <div class="form-group">
+                <label for="diary-content">内容</label>
+                <textarea id="diary-content" placeholder="记录今天的想法和经历..."></textarea>
+            </div>
+            <button class="btn btn-primary" id="save-diary">保存日记</button>
+            
+            <div id="diary-entries">
+                <!-- 日记条目将在这里动态生成 -->
+            </div>
+        </div>
+        
+        <!-- 课程表部分 -->
+        <div class="content" id="timetable">
+            <h2>我的课程表</h2>
+            <p>文化产业管理专业 - 2023-2024学年</p>
+            
+            <table class="timetable">
+                <thead>
+                    <tr>
+                        <th>时间</th>
+                        <th>星期一</th>
+                        <th>星期二</th>
+                        <th>星期三</th>
+                        <th>星期四</th>
+                        <th>星期五</th>
+                    </tr>
+                </thead>
+                <tbody id="timetable-body">
+                    <!-- 课程表内容将在这里动态生成 -->
+                </tbody>
+            </table>
+            
+            <div style="margin-top: 30px;">
+                <h3>编辑课程表</h3>
+                <div class="form-group">
+                    <label for="course-day">星期</label>
+                    <select id="course-day">
+                        <option value="1">星期一</option>
+                        <option value="2">星期二</option>
+                        <option value="3">星期三</option>
+                        <option value="4">星期四</option>
+                        <option value="5">星期五</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="course-time">时间段</label>
+                    <select id="course-time">
+                        <option value="1">第1-2节 (8:00-9:40)</option>
+                        <option value="2">第3-4节 (10:00-11:40)</option>
+                        <option value="3">第5-6节 (14:00-15:40)</option>
+                        <option value="4">第7-8节 (16:00-17:40)</option>
+                        <option value="5">第9-10节 (19:00-20:40)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="course-name">课程名称</label>
+                    <input type="text" id="course-name" placeholder="输入课程名称">
+                </div>
+                <div class="form-group">
+                    <label for="course-location">上课地点</label>
+                    <input type="text" id="course-location" placeholder="输入上课地点">
+                </div>
+                <button class="btn btn-secondary" id="save-course">保存课程</button>
+            </div>
+        </div>
+        
+        <!-- 关于我部分 -->
+        <div class="content" id="about">
+            <h2>关于我</h2>
+            <div class="diary-entry">
+                <h3>郑钰庭</h3>
+                <p>武夷学院文化产业管理专业学生</p>
+                <p>热爱阅读、写作和探索文化现象，对数字媒体和内容创作有浓厚兴趣。</p>
+                <p>这个网站是我个人学习和记录的平台，用于整理思绪、规划学习和记录成长。</p>
+            </div>
+            
+            <div class="diary-entry">
+                <h3>学习目标</h3>
+                <ul>
+                    <li>深入学习文化产业管理理论与实践</li>
+                    <li>提升数字内容创作与运营能力</li>
+                    <li>探索文化创意产业的发展趋势</li>
+                    <li>培养跨学科思维和创新能力</li>
+                </ul>
+            </div>
+            
+            <div class="diary-entry">
+                <h3>联系方式</h3>
+                <p>邮箱: zhengyt@example.com</p>
+                <p>GitHub: github.com/zhengyt</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 郑钰庭的个人日志 | 武夷学院 文化产业管理专业</p>
+        </footer>
+    </div>
+
+    <script>
+        // 更新日期时间
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                weekday: 'long',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            document.getElementById('datetime').textContent = now.toLocaleDateString('zh-CN', options);
+        }
+        
+        // 初始化日期时间并每秒更新
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+        
+        // 标签切换功能
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 移除所有标签和内容的active类
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+                
+                // 为当前标签和对应内容添加active类
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+        
+        // 初始化课程表数据
+        const timetableData = [
+            { day: 1, time: 1, name: '文化产业概论', location: '教学楼A201' },
+            { day: 1, time: 3, name: '文化市场营销', location: '教学楼B105' },
+            { day: 2, time: 2, name: '文化政策与法规', location: '行政楼302' },
+            { day: 2, time: 4, name: '数字媒体技术', location: '实验楼401' },
+            { day: 3, time: 1, name: '文化遗产保护', location: '教学楼A305' },
+            { day: 3, time: 3, name: '文化项目管理', location: '教学楼B208' },
+            { day: 4, time: 2, name: '文化创意产业', location: '教学楼A102' },
+            { day: 5, time: 1, name: '文化经济学', location: '教学楼B301' },
+            { day: 5, time: 4, name: '文化传播学', location: '教学楼A215' }
+        ];
+        
+        // 生成课程表
+        function generateTimetable() {
+            const timetableBody = document.getElementById('timetable-body');
+            timetableBody.innerHTML = '';
+            
+            const timeSlots = [
+                '第1-2节 (8:00-9:40)',
+                '第3-4节 (10:00-11:40)',
+                '第5-6节 (14:00-15:40)',
+                '第7-8节 (16:00-17:40)',
+                '第9-10节 (19:00-20:40)'
+            ];
+            
+            timeSlots.forEach((slot, timeIndex) => {
+                const row = document.createElement('tr');
+                
+                // 时间列
+                const timeCell = document.createElement('td');
+                timeCell.textContent = slot;
+                row.appendChild(timeCell);
+                
+                // 星期一到星期五的课程
+                for (let day = 1; day <= 5; day++) {
+                    const cell = document.createElement('td');
+                    
+                    // 查找对应时间段和星期的课程
+                    const course = timetableData.find(c => c.day === day && c.time === timeIndex + 1);
+                    
+                    if (course) {
+                        const courseDiv = document.createElement('div');
+                        courseDiv.className = 'course';
+                        courseDiv.innerHTML = `
+                            <strong>${course.name}</strong>
+                            <div>${course.location}</div>
+                        `;
+                        cell.appendChild(courseDiv);
+                    } else {
+                        cell.className = 'empty-cell';
+                        cell.textContent = '无课程';
+                    }
+                    
+                    row.appendChild(cell);
+                }
+                
+                timetableBody.appendChild(row);
+            });
+        }
+        
+        // 保存课程
+        document.getElementById('save-course').addEventListener('click', () => {
+            const day = parseInt(document.getElementById('course-day').value);
+            const time = parseInt(document.getElementById('course-time').value);
+            const name = document.getElementById('course-name').value.trim();
+            const location = document.getElementById('course-location').value.trim();
+            
+            if (!name || !location) {
+                alert('请填写完整的课程信息');
+                return;
+            }
+            
+            // 检查是否已有课程
+            const existingIndex = timetableData.findIndex(c => c.day === day && c.time === time);
+            
+            if (existingIndex !== -1) {
+                // 更新现有课程
+                timetableData[existingIndex] = { day, time, name, location };
+            } else {
+                // 添加新课程
+                timetableData.push({ day, time, name, location });
+            }
+            
+            // 重新生成课程表
+            generateTimetable();
+            
+            // 清空表单
+            document.getElementById('course-name').value = '';
+            document.getElementById('course-location').value = '';
+            
+            alert('课程已保存');
+        });
+        
+        // 日记功能
+        let diaryEntries = JSON.parse(localStorage.getItem('diaryEntries')) || [];
+        
+        // 显示日记条目
+        function displayDiaryEntries() {
+            const diaryContainer = document.getElementById('diary-entries');
+            diaryContainer.innerHTML = '';
+            
+            if (diaryEntries.length === 0) {
+                diaryContainer.innerHTML = '<p>还没有日记，开始记录你的第一篇文章吧！</p>';
+                return;
+            }
+            
+            // 按日期排序（最新的在前面）
+            diaryEntries.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            diaryEntries.forEach((entry, index) => {
+                const entryDiv = document.createElement('div');
+                entryDiv.className = 'diary-entry';
+                entryDiv.innerHTML = `
+                    <div class="diary-date">${new Date(entry.date).toLocaleDateString('zh-CN')}</div>
+                    <h3>${entry.title}</h3>
+                    <div class="diary-content">${entry.content}</div>
+                    <div class="diary-actions">
+                        <button class="btn btn-secondary edit-diary" data-index="${index}">编辑</button>
+                        <button class="btn btn-accent delete-diary" data-index="${index}">删除</button>
+                    </div>
+                `;
+                diaryContainer.appendChild(entryDiv);
+            });
+            
+            // 添加编辑和删除事件监听器
+            document.querySelectorAll('.edit-diary').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const index = parseInt(btn.dataset.index);
+                    editDiaryEntry(index);
+                });
+            });
+            
+            document.querySelectorAll('.delete-diary').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const index = parseInt(btn.dataset.index);
+                    deleteDiaryEntry(index);
+                });
+            });
+        }
+        
+        // 保存日记
+        document.getElementById('save-diary').addEventListener('click', () => {
+            const date = document.getElementById('diary-date').value;
+            const title = document.getElementById('diary-title').value.trim();
+            const content = document.getElementById('diary-content').value.trim();
+            
+            if (!date || !title || !content) {
+                alert('请填写完整的日记信息');
+                return;
+            }
+            
+            // 创建新日记条目
+            const newEntry = {
+                date,
+                title,
+                content
+            };
+            
+            diaryEntries.push(newEntry);
+            localStorage.setItem('diaryEntries', JSON.stringify(diaryEntries));
+            
+            // 重新显示日记条目
+            displayDiaryEntries();
+            
+            // 清空表单
+            document.getElementById('diary-date').value = '';
+            document.getElementById('diary-title').value = '';
+            document.getElementById('diary-content').value = '';
+            
+            alert('日记已保存');
+        });
+        
+        // 编辑日记
+        function editDiaryEntry(index) {
+            const entry = diaryEntries[index];
+            
+            document.getElementById('diary-date').value = entry.date;
+            document.getElementById('diary-title').value = entry.title;
+            document.getElementById('diary-content').value = entry.content;
+            
+            // 删除原条目
+            diaryEntries.splice(index, 1);
+            localStorage.setItem('diaryEntries', JSON.stringify(diaryEntries));
+            
+            // 重新显示日记条目
+            displayDiaryEntries();
+        }
+        
+        // 删除日记
+        function deleteDiaryEntry(index) {
+            if (confirm('确定要删除这篇日记吗？')) {
+                diaryEntries.splice(index, 1);
+                localStorage.setItem('diaryEntries', JSON.stringify(diaryEntries));
+                displayDiaryEntries();
+            }
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 设置今天为默认日期
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('diary-date').value = today;
+            
+            // 生成课程表
+            generateTimetable();
+            
+            // 显示日记条目
+            displayDiaryEntries();
+        });
+    </script>
+</body>
+</html>
